@@ -1,0 +1,10 @@
+Crie uma landing page de uma página só em HTML, CSS e JavaScript puros (sem bibliotecas), em arquivos separados, com as seções: hero, sobre, serviços, contato e rodapé.
+
+Requisitos:
+- Mobile-first, leve (sem imagens pesadas, use placeholders), menu hambúrguer no celular.
+- Visual escuro azul-marinho, fonte sem serifa.
+- SEO básico (title, meta description, headings corretos) e acessibilidade básica (alt, contraste, foco visível).
+- Formulário de contato que abre o WhatsApp. Animação sutil ao rolar.
+- Textos de exemplo em PT-BR para o negócio "Studio Exemplo". Código simples, com comentários curtos.
+
+Lembrete do pedido: landing page com hero, sobre, serviços, contato e rodapé, em HTML/CSS/JS puros.
