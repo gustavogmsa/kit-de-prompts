@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO básico -->
+  <title>Studio Exemplo | Atendimento profissional para o seu negócio</title>
+  <meta name="description" content="Studio Exemplo: serviços para salões, oficinas e consultórios. Fale com a gente pelo WhatsApp.">
+  <link rel="canonical" href="https://seu-usuario.github.io/studio-exemplo/">
+
+  <!-- Open Graph (compartilhamento no WhatsApp e redes) -->
+  <meta property="og:title" content="Studio Exemplo">
+  <meta property="og:description" content="Atendimento profissional para o seu negócio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seu-usuario.github.io/studio-exemplo/">
+
+  <meta name="theme-color" content="#0b1a33">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Acessibilidade: pula o menu direto para o conteúdo -->
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#inicio">Studio Exemplo</a>
+
+      <!-- Botão hambúrguer (aparece só no celular) -->
+      <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="menu" class="main-nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <p class="eyebrow">Para salões, oficinas e consultórios</p>
+        <h1>Mais clientes, com uma presença digital simples e profissional</h1>
+        <p class="lead">Um site rápido, fácil de achar no Google e pensado para quem usa o celular.</p>
+        <a class="btn btn-primary" href="#contato">Fale conosco</a>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section reveal">
+      <div class="container">
+        <h2>Sobre nós</h2>
+        <p>Somos um estúdio de exemplo focado em pequenos negócios locais. Texto de demonstração: aqui você conta sua história, sua experiência e o que diferencia seu trabalho.</p>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section section-alt reveal">
+      <div class="container">
+        <h2>Serviços</h2>
+        <div class="cards">
+          <!-- Cada card é um bloco independente: copie e cole para adicionar mais -->
+          <article class="card">
+            <h3>Serviço um</h3>
+            <p>Descrição curta do serviço e do benefício para o cliente.</p>
+          </article>
+          <article class="card">
+            <h3>Serviço dois</h3>
+            <p>Descrição curta do serviço e do benefício para o cliente.</p>
+          </article>
+          <article class="card">
+            <h3>Serviço três</h3>
+            <p>Descrição curta do serviço e do benefício para o cliente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section reveal">
+      <div class="container">
+        <h2>Contato</h2>
+        <p>Preencha o formulário e enviaremos sua mensagem pelo WhatsApp.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(61) 99999-9999" required>
+          </div>
+
+          <div class="field">
+            <label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico">
+              <option value="">Selecione</option>
+              <option>Serviço um</option>
+              <option>Serviço dois</option>
+              <option>Serviço três</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+          </div>
+
+          <p class="form-error" role="alert" aria-live="assertive" hidden></p>
+
+          <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="ano"></span> Studio Exemplo. Todos os direitos reservados.</p>
+      <p><a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

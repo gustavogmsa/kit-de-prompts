@@ -1,0 +1,266 @@
+/* ===========================================
+   Studio Exemplo - estilos
+   Mobile first: base para celular, ajustes no desktop
+   =========================================== */
+
+/* Variáveis de cor e fonte (troque aqui para mudar o visual inteiro) */
+:root {
+  --bg: #0b1a33;          /* azul-marinho escuro */
+  --bg-alt: #112445;      /* fundo alternativo das seções */
+  --card: #15305a;        /* fundo dos cards */
+  --text: #e6edf7;
+  --muted: #a9b8d0;
+  --accent: #5fa8ff;      /* azul claro de destaque */
+  --accent-dark: #0b1a33;
+  --radius: 12px;
+  /* Fonte sem serifa do sistema: não baixa nada, carrega rápido no 4G */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset simples */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+
+/* Container central */
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* Acessibilidade: foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Link "pular para o conteúdo" (só aparece com foco) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-dark);
+  padding: 0.5rem 1rem;
+}
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 100; }
+
+/* ---------- CABEÇALHO ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 26, 51, 0.95);
+  border-bottom: 1px solid #1d3a66;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Menu hambúrguer: só no celular */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Quando aberto, vira um "X" */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Menu fechado por padrão no celular */
+.main-nav {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: var(--bg-alt);
+  display: none;
+}
+.main-nav.is-open { display: block; }
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 4%;
+}
+.main-nav li + li { border-top: 1px solid #1d3a66; }
+.main-nav a {
+  display: block;
+  padding: 0.9rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  padding: 4rem 0 3.5rem;
+  /* Gradiente no lugar de imagem: zero peso para carregar */
+  background: linear-gradient(160deg, #0b1a33 0%, #15305a 100%);
+}
+.eyebrow {
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+.hero h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+.lead {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.5rem;
+}
+
+/* ---------- SEÇÕES ---------- */
+.section { padding: 3.5rem 0; }
+.section-alt { background: var(--bg-alt); }
+h2 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+
+/* ---------- BOTÕES ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px; /* área de toque confortável no celular */
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+.btn-primary:hover { filter: brightness(1.1); }
+
+/* ---------- CARDS ---------- */
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid #1d3a66;
+}
+
+/* ---------- FORMULÁRIO ---------- */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+}
+.field { display: grid; gap: 0.35rem; }
+label { font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #2a4a7a;
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: var(--accent);
+}
+.form-error {
+  color: #ff9c9c;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- RODAPÉ ---------- */
+.site-footer {
+  background: #071226;
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-footer p { margin: 0.25rem 0; }
+
+/* ---------- ANIMAÇÃO SUTIL AO ROLAR ---------- */
+/* Elementos com .reveal começam invisíveis e sobem levemente ao entrar na tela */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quem prefere menos movimento no sistema não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .menu-toggle span { transition: none; }
+}
+
+/* ---------- DESKTOP (telas a partir de 768px) ---------- */
+@media (min-width: 768px) {
+  .hero { padding: 6rem 0 5rem; }
+  .hero h1 { font-size: 3rem; }
+
+  /* Menu horizontal no lugar do hambúrguer */
+  .menu-toggle { display: none; }
+  .main-nav {
+    position: static;
+    display: block;
+    background: none;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0;
+  }
+  .main-nav li + li { border-top: 0; }
+  .main-nav a { padding: 0.5rem 0; }
+
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
